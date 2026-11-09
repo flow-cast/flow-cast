@@ -1,0 +1,201 @@
+transaction_id,user_id,account_id,transaction_date,transaction_timestamp,description,merchant,category,transaction_type,amount,currency,status,balance_after_transaction,is_recurring,is_anomaly,anomaly_type,source
+T00000004,U001,A001-CHK,2024-01-01,2024-01-01 09:27:00,Insurance Premium,Insurance Premium,Insurance,expense,161.85,USD,completed,4568.15,True,False,none,synthetic
+T00000002,U001,A001-CHK,2024-01-01,2024-01-01 12:12:00,Electric Utility,Electric Utility,Utilities,expense,127.51,USD,completed,4440.64,True,False,none,synthetic
+T00000005,U001,A001-CHK,2024-01-01,2024-01-01 13:40:00,Music Stream,Music Stream,Subscriptions,expense,10.99,USD,completed,4429.65,True,False,none,synthetic
+T00000006,U001,A001-CHK,2024-01-01,2024-01-01 15:03:00,Video Stream,Video Stream,Subscriptions,expense,15.99,USD,completed,4413.66,True,False,none,synthetic
+T00000003,U001,A001-CHK,2024-01-01,2024-01-01 15:47:00,Internet Provider,Internet Provider,Utilities,expense,65.0,USD,completed,4348.66,True,False,none,synthetic
+T00000007,U001,A001-CHK,2024-01-01,2024-01-01 16:45:00,Game Store,Game Store,Entertainment,expense,74.58,USD,completed,4274.08,False,False,none,synthetic
+T00000001,U001,A001-CHK,2024-01-01,2024-01-01 18:49:00,Rent Payment,Rent Payment,Housing,expense,950.0,USD,completed,3324.08,True,False,none,synthetic
+T00000008,U001,A001-CHK,2024-01-01,2024-01-01 18:49:00,Bookstore,Bookstore,Education,expense,79.96,USD,completed,3244.12,False,False,none,synthetic
+T00000009,U001,A001-CHK,2024-01-04,2024-01-04 08:38:00,Green Basket,Green Basket,Groceries,expense,110.27,USD,completed,3133.85,False,False,none,synthetic
+T00000012,U001,A001-CHK,2024-01-05,2024-01-05 12:00:00,Savings Transfer,Savings Transfer,Transfer,transfer_out,242.59,USD,completed,2891.26,False,False,none,synthetic
+T00000013,U001,A001-SAV,2024-01-05,2024-01-05 12:01:00,Savings Transfer,Savings Transfer,Transfer,transfer_in,242.59,USD,completed,242.59,False,False,none,synthetic
+T00000010,U001,A001-CHK,2024-01-05,2024-01-05 12:33:00,Bookstore,Bookstore,Education,expense,200.75,USD,completed,2690.51,False,False,none,synthetic
+T00000011,U001,A001-CHK,2024-01-05,2024-01-05 20:52:00,Airline Booking,Airline Booking,Travel,expense,276.2,USD,completed,2414.31,False,False,none,synthetic
+T00000014,U001,A001-CHK,2024-01-06,2024-01-06 16:12:00,Noodle House,Noodle House,Dining,expense,48.57,USD,completed,2365.74,False,False,none,synthetic
+T00000016,U001,A001-CHK,2024-01-07,2024-01-07 07:37:00,Community Pharmacy,Community Pharmacy,Healthcare,expense,133.57,USD,completed,2232.17,False,False,none,synthetic
+T00000015,U001,A001-CHK,2024-01-07,2024-01-07 19:27:00,Auto Service,Auto Service,Transportation,expense,39.18,USD,completed,2192.99,False,False,none,synthetic
+T00000017,U001,A001-CHK,2024-01-07,2024-01-07 19:28:00,Airline Booking,Airline Booking,Travel,expense,230.27,USD,completed,1962.72,False,False,none,synthetic
+T00000020,U001,A001-CHK,2024-01-08,2024-01-08 07:14:00,Hotel Booking,Hotel Booking,Travel,expense,59.64,USD,completed,1903.08,False,False,none,synthetic
+T00000019,U001,A001-CHK,2024-01-08,2024-01-08 10:32:00,Mobile Carrier,Mobile Carrier,Utilities,expense,65.81,USD,completed,1837.27,True,False,none,synthetic
+T00000021,U001,A001-CHK,2024-01-08,2024-01-08 19:00:00,Merchant Refund,Merchant Refund,Refund,refund,35.88,USD,completed,1873.15,False,False,none,synthetic
+T00000018,U001,A001-CHK,2024-01-08,2024-01-08 19:48:00,Water Services,Water Services,Utilities,expense,26.91,USD,completed,1846.24,True,False,none,synthetic
+T00000023,U001,A001-CHK,2024-01-10,2024-01-10 08:36:00,Department Store,Department Store,Shopping,expense,143.17,USD,completed,1703.07,False,False,none,synthetic
+T00000022,U001,A001-CHK,2024-01-10,2024-01-10 18:38:00,Burger Place,Burger Place,Dining,expense,31.73,USD,completed,1671.34,False,False,none,synthetic
+T00000024,U001,A001-CHK,2024-01-14,2024-01-14 14:57:00,ATM Fee,ATM Fee,Fees,expense,14.95,USD,completed,1656.39,False,False,none,synthetic
+T00000027,U001,A001-CHK,2024-01-15,2024-01-15 06:06:00,ATM Fee,ATM Fee,Fees,expense,23.88,USD,completed,1632.51,False,False,none,synthetic
+T00000026,U001,A001-CHK,2024-01-15,2024-01-15 10:10:00,Concert Tickets,Concert Tickets,Entertainment,expense,101.8,USD,completed,1530.71,False,False,none,synthetic
+T00000025,U001,A001-CHK,2024-01-15,2024-01-15 13:57:00,Employer Payroll,Employer Payroll,Income,income,2451.12,USD,completed,3981.83,True,False,none,synthetic
+T00000028,U001,A001-CHK,2024-01-16,2024-01-16 19:36:00,Corner Grocery,Corner Grocery,Groceries,expense,96.22,USD,completed,3885.61,False,False,none,synthetic
+T00000030,U001,A001-CHK,2024-01-17,2024-01-17 07:16:00,Personal Care Store,Personal Care Store,Personal Care,expense,81.18,USD,completed,3804.43,False,False,none,synthetic
+T00000029,U001,A001-CHK,2024-01-17,2024-01-17 08:32:00,Hotel Booking,Hotel Booking,Travel,expense,325.78,USD,completed,3478.65,False,False,none,synthetic
+T00000031,U001,A001-CHK,2024-01-18,2024-01-18 10:26:00,Barber Shop,Barber Shop,Personal Care,expense,40.21,USD,completed,3438.44,False,False,none,synthetic
+T00000032,U001,A001-CHK,2024-01-19,2024-01-19 15:25:00,Corner Grocery,Corner Grocery,Groceries,expense,76.23,USD,completed,3362.21,False,False,none,synthetic
+T00000033,U001,A001-CHK,2024-01-20,2024-01-20 12:00:00,Savings Transfer,Savings Transfer,Transfer,transfer_out,180.14,USD,completed,3182.07,False,False,none,synthetic
+T00000034,U001,A001-SAV,2024-01-20,2024-01-20 12:01:00,Savings Transfer,Savings Transfer,Transfer,transfer_in,180.14,USD,completed,422.73,False,False,none,synthetic
+T00000036,U001,A001-CHK,2024-01-21,2024-01-21 09:09:00,Barber Shop,Barber Shop,Personal Care,expense,11.58,USD,completed,3170.49,False,False,none,synthetic
+T00000035,U001,A001-CHK,2024-01-21,2024-01-21 18:23:00,Local Restaurant,Local Restaurant,Dining,expense,41.53,USD,completed,3128.96,False,False,none,synthetic
+T00000037,U001,A001-CHK,2024-01-23,2024-01-23 17:37:00,Streaming Rentals,Streaming Rentals,Entertainment,expense,11.16,USD,completed,3117.8,False,False,none,synthetic
+T00000038,U001,A001-CHK,2024-01-24,2024-01-24 14:48:00,ATM Fee,ATM Fee,Fees,expense,22.63,USD,completed,3095.17,False,False,none,synthetic
+T00000039,U001,A001-CHK,2024-01-25,2024-01-25 07:30:00,Fuel Station,Fuel Station,Transportation,expense,57.27,USD,completed,3037.9,False,False,none,synthetic
+T00000040,U001,A001-CHK,2024-01-26,2024-01-26 13:34:00,Personal Care Store,Personal Care Store,Personal Care,expense,462.85,USD,completed,2575.05,False,True,unusual_amount,synthetic
+T00000042,U001,A001-CHK,2024-01-27,2024-01-27 09:48:00,Burger Place,Burger Place,Dining,expense,18.63,USD,completed,2556.42,False,False,none,synthetic
+T00000041,U001,A001-CHK,2024-01-27,2024-01-27 11:18:00,Personal Care Store,Personal Care Store,Personal Care,expense,77.12,USD,completed,2479.3,False,False,none,synthetic
+T00000044,U001,A001-CHK,2024-01-28,2024-01-28 06:55:00,Burger Place,Burger Place,Dining,expense,39.84,USD,completed,2439.46,False,False,none,synthetic
+T00000043,U001,A001-CHK,2024-01-28,2024-01-28 10:37:00,Employer Payroll,Employer Payroll,Income,income,2409.71,USD,completed,4849.17,True,False,none,synthetic
+T00000046,U001,A001-CHK,2024-01-29,2024-01-29 14:24:00,Local Restaurant,Local Restaurant,Dining,expense,16.1,USD,completed,4833.07,False,False,none,synthetic
+T00000045,U001,A001-CHK,2024-01-29,2024-01-29 19:16:00,Online Course,Online Course,Education,expense,209.37,USD,completed,4623.7,False,False,none,synthetic
+T00000051,U001,A001-CHK,2024-02-01,2024-02-01 09:34:00,Music Stream,Music Stream,Subscriptions,expense,10.99,USD,completed,4612.71,True,False,none,synthetic
+T00000047,U001,A001-CHK,2024-02-01,2024-02-01 09:52:00,Rent Payment,Rent Payment,Housing,expense,950.0,USD,completed,3662.71,True,False,none,synthetic
+T00000050,U001,A001-CHK,2024-02-01,2024-02-01 13:44:00,Insurance Premium,Insurance Premium,Insurance,expense,145.56,USD,completed,3517.15,True,False,none,synthetic
+T00000048,U001,A001-CHK,2024-02-01,2024-02-01 15:32:00,Electric Utility,Electric Utility,Utilities,expense,63.07,USD,completed,3454.08,True,False,none,synthetic
+T00000049,U001,A001-CHK,2024-02-01,2024-02-01 16:15:00,Internet Provider,Internet Provider,Utilities,expense,65.0,USD,completed,3389.08,True,False,none,synthetic
+T00000052,U001,A001-CHK,2024-02-01,2024-02-01 17:29:00,Video Stream,Video Stream,Subscriptions,expense,15.99,USD,completed,3373.09,True,False,none,synthetic
+T00000054,U001,A001-CHK,2024-02-02,2024-02-02 08:21:00,Medical Clinic,Medical Clinic,Healthcare,expense,12.55,USD,completed,3360.54,False,False,none,synthetic
+T00000053,U001,A001-CHK,2024-02-02,2024-02-02 12:29:00,Concert Tickets,Concert Tickets,Entertainment,expense,22.87,USD,completed,3337.67,False,False,none,synthetic
+T00000055,U001,A001-CHK,2024-02-03,2024-02-03 20:21:00,Online Market,Online Market,Shopping,expense,156.46,USD,completed,3181.21,False,False,none,synthetic
+T00000057,U001,A001-CHK,2024-02-04,2024-02-04 08:45:00,Auto Service,Auto Service,Transportation,expense,65.32,USD,completed,3115.89,False,False,none,synthetic
+T00000056,U001,A001-CHK,2024-02-04,2024-02-04 16:29:00,Local Restaurant,Local Restaurant,Dining,expense,52.64,USD,completed,3063.25,False,False,none,synthetic
+T00000059,U001,A001-CHK,2024-02-05,2024-02-05 18:07:00,Game Store,Game Store,Entertainment,expense,65.57,USD,completed,2997.68,False,False,none,synthetic
+T00000058,U001,A001-CHK,2024-02-05,2024-02-05 20:50:00,Cafe North,Cafe North,Dining,expense,28.96,USD,completed,2968.72,False,False,none,synthetic
+T00000061,U001,A001-CHK,2024-02-08,2024-02-08 10:22:00,Mobile Carrier,Mobile Carrier,Utilities,expense,66.98,USD,completed,2901.74,True,False,none,synthetic
+T00000060,U001,A001-CHK,2024-02-08,2024-02-08 14:35:00,Water Services,Water Services,Utilities,expense,49.25,USD,completed,2852.49,True,False,none,synthetic
+T00000064,U001,A001-CHK,2024-02-10,2024-02-10 06:46:00,RideNow,RideNow,Transportation,expense,35.34,USD,completed,2817.15,False,False,none,synthetic
+T00000063,U001,A001-CHK,2024-02-10,2024-02-10 16:10:00,Rail Tickets,Rail Tickets,Travel,expense,178.79,USD,completed,2638.36,False,False,none,synthetic
+T00000062,U001,A001-CHK,2024-02-10,2024-02-10 19:21:00,Local Restaurant,Local Restaurant,Dining,expense,11.3,USD,completed,2627.06,False,False,none,synthetic
+T00000066,U001,A001-CHK,2024-02-12,2024-02-12 10:47:00,Personal Care Store,Personal Care Store,Personal Care,expense,49.3,USD,completed,2577.76,False,False,none,synthetic
+T00000067,U001,A001-CHK,2024-02-12,2024-02-12 13:24:00,Medical Clinic,Medical Clinic,Healthcare,expense,65.53,USD,completed,2512.23,False,False,none,synthetic
+T00000065,U001,A001-CHK,2024-02-12,2024-02-12 15:21:00,Corner Grocery,Corner Grocery,Groceries,expense,53.16,USD,completed,2459.07,False,False,none,synthetic
+T00000068,U001,A001-CHK,2024-02-12,2024-02-12 22:39:00,Rail Tickets,Rail Tickets,Travel,expense,317.04,USD,completed,2142.03,False,False,none,synthetic
+T00000070,U001,A001-CHK,2024-02-13,2024-02-13 10:32:00,ATM Fee,ATM Fee,Fees,expense,23.0,USD,completed,2119.03,False,False,none,synthetic
+T00000071,U001,A001-CHK,2024-02-13,2024-02-13 10:39:00,Cafe North,Cafe North,Dining,expense,32.24,USD,completed,2086.79,False,False,none,synthetic
+T00000069,U001,A001-CHK,2024-02-13,2024-02-13 17:21:00,Barber Shop,Barber Shop,Personal Care,expense,67.88,USD,completed,2018.91,False,False,none,synthetic
+T00000073,U001,A001-CHK,2024-02-14,2024-02-14 21:11:00,Medical Clinic,Medical Clinic,Healthcare,expense,22.45,USD,completed,1996.46,False,False,none,synthetic
+T00000072,U001,A001-CHK,2024-02-14,2024-02-14 21:30:00,Online Market,Online Market,Shopping,expense,160.47,USD,completed,1835.99,False,False,none,synthetic
+T00000074,U001,A001-CHK,2024-02-15,2024-02-15 15:40:00,Employer Payroll,Employer Payroll,Income,income,2457.71,USD,completed,4293.7,True,False,none,synthetic
+T00000075,U001,A001-CHK,2024-02-15,2024-02-15 22:01:00,Online Course,Online Course,Education,expense,235.12,USD,completed,4058.58,False,False,none,synthetic
+T00000076,U001,A001-CHK,2024-02-16,2024-02-16 17:45:00,Airline Booking,Airline Booking,Travel,expense,47.51,USD,completed,4011.07,False,False,none,synthetic
+T00000077,U001,A001-CHK,2024-02-16,2024-02-16 21:30:00,Salon,Salon,Personal Care,expense,491.96,USD,completed,3519.11,False,True,unusual_amount,synthetic
+T00000081,U001,A001-CHK,2024-02-17,2024-02-17 06:45:00,Community Pharmacy,Community Pharmacy,Healthcare,expense,81.34,USD,completed,3437.77,False,False,none,synthetic
+T00000080,U001,A001-CHK,2024-02-17,2024-02-17 09:08:00,Fuel Station,Fuel Station,Transportation,expense,66.76,USD,completed,3371.01,False,False,none,synthetic
+T00000078,U001,A001-CHK,2024-02-17,2024-02-17 11:17:00,Salon,Salon,Personal Care,expense,90.78,USD,completed,3280.23,False,False,none,synthetic
+T00000079,U001,A001-CHK,2024-02-17,2024-02-17 15:05:00,Online Course,Online Course,Education,expense,202.17,USD,completed,3078.06,False,False,none,synthetic
+T00000082,U001,A001-CHK,2024-02-18,2024-02-18 19:21:00,RideNow,RideNow,Transportation,expense,10.87,USD,completed,3067.19,False,False,none,synthetic
+T00000084,U001,A001-CHK,2024-02-19,2024-02-19 11:58:00,University Tuition,University Tuition,Education,expense,208.75,USD,completed,2858.44,False,False,none,synthetic
+T00000085,U001,A001-CHK,2024-02-19,2024-02-19 12:17:00,Burger Place,Burger Place,Dining,expense,64.89,USD,completed,2793.55,False,False,none,synthetic
+T00000083,U001,A001-CHK,2024-02-19,2024-02-19 21:10:00,Burger Place,Burger Place,Dining,expense,19.49,USD,completed,2774.06,False,False,none,synthetic
+T00000086,U001,A001-CHK,2024-02-20,2024-02-20 07:33:00,Home Goods,Home Goods,Shopping,expense,176.06,USD,completed,2598.0,False,False,none,synthetic
+T00000088,U001,A001-CHK,2024-02-20,2024-02-20 08:08:00,Community Pharmacy,Community Pharmacy,Healthcare,expense,111.99,USD,completed,2486.01,False,False,none,synthetic
+T00000089,U001,A001-CHK,2024-02-20,2024-02-20 12:00:00,Savings Transfer,Savings Transfer,Transfer,transfer_out,74.17,USD,completed,2411.84,False,False,none,synthetic
+T00000090,U001,A001-SAV,2024-02-20,2024-02-20 12:01:00,Savings Transfer,Savings Transfer,Transfer,transfer_in,74.17,USD,completed,496.9,False,False,none,synthetic
+T00000087,U001,A001-CHK,2024-02-20,2024-02-20 20:19:00,Dental Care,Dental Care,Healthcare,expense,14.68,USD,completed,2397.16,False,False,none,synthetic
+T00000092,U001,A001-CHK,2024-02-21,2024-02-21 09:07:00,FreshMart,FreshMart,Groceries,expense,90.79,USD,completed,2306.37,False,False,none,synthetic
+T00000091,U001,A001-CHK,2024-02-21,2024-02-21 18:19:00,Burger Place,Burger Place,Dining,expense,31.33,USD,completed,2275.04,False,False,none,synthetic
+T00000093,U001,A001-CHK,2024-02-22,2024-02-22 22:09:00,Online Market,Online Market,Shopping,expense,180.07,USD,completed,2094.97,False,False,none,synthetic
+T00000094,U001,A001-CHK,2024-02-23,2024-02-23 22:32:00,Hotel Booking,Hotel Booking,Travel,expense,407.62,USD,completed,1687.35,False,False,none,synthetic
+T00000095,U001,A001-CHK,2024-02-24,2024-02-24 20:40:00,Department Store,Department Store,Shopping,expense,30.77,USD,completed,1656.58,False,False,none,synthetic
+T00000096,U001,A001-CHK,2024-02-25,2024-02-25 18:37:00,Cinema Center,Cinema Center,Entertainment,expense,106.38,USD,completed,1550.2,False,False,none,synthetic
+T00000097,U001,A001-CHK,2024-02-26,2024-02-26 07:22:00,Airline Booking,Airline Booking,Travel,expense,336.88,USD,completed,1213.32,False,False,none,synthetic
+T00000098,U001,A001-CHK,2024-02-26,2024-02-26 21:38:00,Salon,Salon,Personal Care,expense,27.28,USD,completed,1186.04,False,False,none,synthetic
+T00000099,U001,A001-CHK,2024-02-27,2024-02-27 06:28:00,Home Goods,Home Goods,Shopping,expense,131.3,USD,completed,1054.74,False,False,none,synthetic
+T00000100,U001,A001-CHK,2024-02-27,2024-02-27 11:49:00,Rail Tickets,Rail Tickets,Travel,expense,107.01,USD,completed,947.73,False,False,none,synthetic
+T00000102,U001,A001-CHK,2024-02-27,2024-02-27 17:00:00,Merchant Refund,Merchant Refund,Refund,refund,21.93,USD,completed,969.66,False,False,none,synthetic
+T00000101,U001,A001-CHK,2024-02-27,2024-02-27 21:40:00,FreshMart,FreshMart,Groceries,expense,62.74,USD,completed,906.92,False,False,none,synthetic
+T00000103,U001,A001-CHK,2024-02-28,2024-02-28 15:11:00,Employer Payroll,Employer Payroll,Income,income,2378.45,USD,completed,3285.37,True,False,none,synthetic
+T00000104,U001,A001-CHK,2024-02-28,2024-02-28 21:58:00,Barber Shop,Barber Shop,Personal Care,expense,39.1,USD,completed,3246.27,False,False,none,synthetic
+T00000106,U001,A001-CHK,2024-03-01,2024-03-01 09:28:00,Electric Utility,Electric Utility,Utilities,expense,113.09,USD,completed,3133.18,True,False,none,synthetic
+T00000105,U001,A001-CHK,2024-03-01,2024-03-01 11:00:00,Rent Payment,Rent Payment,Housing,expense,950.0,USD,completed,2183.18,True,False,none,synthetic
+T00000107,U001,A001-CHK,2024-03-01,2024-03-01 12:22:00,Internet Provider,Internet Provider,Utilities,expense,65.0,USD,completed,2118.18,True,False,none,synthetic
+T00000109,U001,A001-CHK,2024-03-01,2024-03-01 13:15:00,Music Stream,Music Stream,Subscriptions,expense,10.99,USD,completed,2107.19,True,False,none,synthetic
+T00000110,U001,A001-CHK,2024-03-01,2024-03-01 14:05:00,Video Stream,Video Stream,Subscriptions,expense,15.99,USD,completed,2091.2,True,False,none,synthetic
+T00000108,U001,A001-CHK,2024-03-01,2024-03-01 17:29:00,Insurance Premium,Insurance Premium,Insurance,expense,169.72,USD,completed,1921.48,True,False,none,synthetic
+T00000111,U001,A001-CHK,2024-03-03,2024-03-03 13:17:00,Game Store,Game Store,Entertainment,expense,159.51,USD,completed,1761.97,False,False,none,synthetic
+T00000113,U001,A001-CHK,2024-03-04,2024-03-04 09:47:00,Online Market,Online Market,Shopping,expense,121.38,USD,completed,1640.59,False,False,none,synthetic
+T00000112,U001,A001-CHK,2024-03-04,2024-03-04 18:26:00,Streaming Rentals,Streaming Rentals,Entertainment,expense,41.91,USD,completed,1598.68,False,False,none,synthetic
+T00000115,U001,A001-CHK,2024-03-05,2024-03-05 12:00:00,Savings Transfer,Savings Transfer,Transfer,transfer_out,236.8,USD,completed,1361.88,False,False,none,synthetic
+T00000116,U001,A001-SAV,2024-03-05,2024-03-05 12:01:00,Savings Transfer,Savings Transfer,Transfer,transfer_in,236.8,USD,completed,733.7,False,False,none,synthetic
+T00000114,U001,A001-CHK,2024-03-05,2024-03-05 14:54:00,Department Store,Department Store,Shopping,expense,145.65,USD,completed,1216.23,False,False,none,synthetic
+T00000117,U001,A001-CHK,2024-03-06,2024-03-06 11:21:00,Bank Service Fee,Bank Service Fee,Fees,expense,25.82,USD,completed,1190.41,False,False,none,synthetic
+T00000118,U001,A001-CHK,2024-03-06,2024-03-06 21:15:00,Bank Service Fee,Bank Service Fee,Fees,expense,20.68,USD,completed,1169.73,False,False,none,synthetic
+T00000119,U001,A001-CHK,2024-03-07,2024-03-07 15:48:00,Medical Clinic,Medical Clinic,Healthcare,expense,25.12,USD,completed,1144.61,False,False,none,synthetic
+T00000120,U001,A001-CHK,2024-03-07,2024-03-07 19:29:00,ATM Fee,ATM Fee,Fees,expense,15.96,USD,completed,1128.65,False,False,none,synthetic
+T00000122,U001,A001-CHK,2024-03-08,2024-03-08 08:29:00,Mobile Carrier,Mobile Carrier,Utilities,expense,47.96,USD,completed,1080.69,True,False,none,synthetic
+T00000121,U001,A001-CHK,2024-03-08,2024-03-08 13:47:00,Water Services,Water Services,Utilities,expense,40.56,USD,completed,1040.13,True,False,none,synthetic
+T00000123,U001,A001-CHK,2024-03-09,2024-03-09 10:00:00,Merchant Refund,Merchant Refund,Refund,refund,25.33,USD,completed,1065.46,False,False,none,synthetic
+T00000124,U001,A001-CHK,2024-03-10,2024-03-10 08:14:00,Market Square,Market Square,Groceries,expense,39.82,USD,completed,1025.64,False,False,none,synthetic
+T00000126,U001,A001-CHK,2024-03-11,2024-03-11 06:26:00,Concert Tickets,Concert Tickets,Entertainment,expense,110.46,USD,completed,915.18,False,False,none,synthetic
+T00000125,U001,A001-CHK,2024-03-11,2024-03-11 19:45:00,Noodle House,Noodle House,Dining,expense,28.8,USD,completed,886.38,False,False,none,synthetic
+T00000127,U001,A001-CHK,2024-03-12,2024-03-12 20:01:00,University Tuition,University Tuition,Education,expense,191.42,USD,completed,694.96,False,False,none,synthetic
+T00000128,U001,A001-CHK,2024-03-13,2024-03-13 13:43:00,Game Store,Game Store,Entertainment,expense,39.14,USD,completed,655.82,False,False,none,synthetic
+T00000130,U001,A001-CHK,2024-03-13,2024-03-13 19:00:00,Merchant Refund,Merchant Refund,Refund,refund,9.8,USD,completed,665.62,False,False,none,synthetic
+T00000129,U001,A001-CHK,2024-03-13,2024-03-13 21:17:00,Salon,Salon,Personal Care,expense,56.77,USD,completed,608.85,False,False,none,synthetic
+T00000131,U001,A001-CHK,2024-03-14,2024-03-14 20:45:00,Bookstore,Bookstore,Education,expense,232.61,USD,completed,376.24,False,False,none,synthetic
+T00000132,U001,A001-CHK,2024-03-15,2024-03-15 09:04:00,Employer Payroll,Employer Payroll,Income,income,2341.2,USD,completed,2717.44,True,False,none,synthetic
+T00000133,U001,A001-CHK,2024-03-16,2024-03-16 22:50:00,Bank Service Fee,Bank Service Fee,Fees,expense,20.14,USD,completed,2697.3,False,False,none,synthetic
+T00000136,U001,A001-CHK,2024-03-17,2024-03-17 09:47:00,Home Goods,Home Goods,Shopping,expense,80.07,USD,completed,2617.23,False,False,none,synthetic
+T00000134,U001,A001-CHK,2024-03-17,2024-03-17 10:41:00,Auto Service,Auto Service,Transportation,expense,74.99,USD,completed,2542.24,False,False,none,synthetic
+T00000135,U001,A001-CHK,2024-03-17,2024-03-17 10:44:00,Corner Grocery,Corner Grocery,Groceries,expense,66.31,USD,completed,2475.93,False,False,none,synthetic
+T00000138,U001,A001-CHK,2024-03-18,2024-03-18 07:52:00,Bank Service Fee,Bank Service Fee,Fees,expense,15.32,USD,completed,2460.61,False,False,none,synthetic
+T00000137,U001,A001-CHK,2024-03-18,2024-03-18 22:37:00,Community Pharmacy,Community Pharmacy,Healthcare,expense,104.84,USD,completed,2355.77,False,False,none,synthetic
+T00000139,U001,A001-CHK,2024-03-19,2024-03-19 09:53:00,Cinema Center,Cinema Center,Entertainment,expense,106.39,USD,completed,2249.38,False,False,none,synthetic
+T00000140,U001,A001-CHK,2024-03-19,2024-03-19 12:33:00,Concert Tickets,Concert Tickets,Entertainment,expense,77.23,USD,completed,2172.15,False,False,none,synthetic
+T00000142,U001,A001-CHK,2024-03-21,2024-03-21 06:24:00,Airline Booking,Airline Booking,Travel,expense,40.22,USD,completed,2131.93,False,False,none,synthetic
+T00000141,U001,A001-CHK,2024-03-21,2024-03-21 09:26:00,ATM Fee,ATM Fee,Fees,expense,10.39,USD,completed,2121.54,False,False,none,synthetic
+T00000143,U001,A001-CHK,2024-03-22,2024-03-22 10:57:00,Dental Care,Dental Care,Healthcare,expense,147.71,USD,completed,1973.83,False,False,none,synthetic
+T00000144,U001,A001-CHK,2024-03-22,2024-03-22 10:58:00,Burger Place,Burger Place,Dining,expense,62.18,USD,completed,1911.65,False,False,none,synthetic
+T00000145,U001,A001-CHK,2024-03-24,2024-03-24 12:25:00,Personal Care Store,Personal Care Store,Personal Care,expense,25.17,USD,completed,1886.48,False,False,none,synthetic
+T00000146,U001,A001-CHK,2024-03-26,2024-03-26 12:08:00,Online Course,Online Course,Education,expense,103.91,USD,completed,1782.57,False,False,none,synthetic
+T00000148,U001,A001-CHK,2024-03-26,2024-03-26 13:48:00,Online Market,Online Market,Shopping,expense,54.69,USD,completed,1727.88,False,False,none,synthetic
+T00000149,U001,A001-CHK,2024-03-26,2024-03-26 22:15:00,University Tuition,University Tuition,Education,expense,216.96,USD,completed,1510.92,False,False,none,synthetic
+T00000147,U001,A001-CHK,2024-03-26,2024-03-26 22:55:00,Home Goods,Home Goods,Shopping,expense,155.83,USD,completed,1355.09,False,False,none,synthetic
+T00000152,U001,A001-CHK,2024-03-27,2024-03-27 11:09:00,Streaming Rentals,Streaming Rentals,Entertainment,expense,82.84,USD,completed,1272.25,False,False,none,synthetic
+T00000151,U001,A001-CHK,2024-03-27,2024-03-27 17:41:00,Hotel Booking,Hotel Booking,Travel,expense,178.52,USD,completed,1093.73,False,False,none,synthetic
+T00000150,U001,A001-CHK,2024-03-27,2024-03-27 20:35:00,Noodle House,Noodle House,Dining,expense,49.73,USD,completed,1044.0,False,False,none,synthetic
+T00000153,U001,A001-CHK,2024-03-28,2024-03-28 15:03:00,Employer Payroll,Employer Payroll,Income,income,2334.63,USD,completed,3378.63,True,False,none,synthetic
+T00000155,U001,A001-CHK,2024-03-29,2024-03-29 21:00:00,Fuel Station,Fuel Station,Transportation,expense,59.17,USD,completed,3319.46,False,False,none,synthetic
+T00000154,U001,A001-CHK,2024-03-29,2024-03-29 21:56:00,Corner Grocery,Corner Grocery,Groceries,expense,17.2,USD,completed,3302.26,False,False,none,synthetic
+T00000156,U001,A001-CHK,2024-03-31,2024-03-31 12:48:00,ATM Fee,ATM Fee,Fees,expense,23.52,USD,completed,3278.74,False,False,none,synthetic
+T00000159,U001,A001-CHK,2024-04-01,2024-04-01 12:35:00,Internet Provider,Internet Provider,Utilities,expense,65.0,USD,completed,3213.74,True,False,none,synthetic
+T00000158,U001,A001-CHK,2024-04-01,2024-04-01 12:37:00,Electric Utility,Electric Utility,Utilities,expense,94.09,USD,completed,3119.65,True,False,none,synthetic
+T00000160,U001,A001-CHK,2024-04-01,2024-04-01 12:44:00,Insurance Premium,Insurance Premium,Insurance,expense,85.02,USD,completed,3034.63,True,False,none,synthetic
+T00000165,U001,A001-CHK,2024-04-01,2024-04-01 13:36:00,Personal Care Store,Personal Care Store,Personal Care,expense,85.44,USD,completed,2949.19,False,False,none,synthetic
+T00000161,U001,A001-CHK,2024-04-01,2024-04-01 16:12:00,Music Stream,Music Stream,Subscriptions,expense,10.99,USD,completed,2938.2,True,False,none,synthetic
+T00000162,U001,A001-CHK,2024-04-01,2024-04-01 17:49:00,Video Stream,Video Stream,Subscriptions,expense,15.99,USD,completed,2922.21,True,False,none,synthetic
+T00000157,U001,A001-CHK,2024-04-01,2024-04-01 19:21:00,Rent Payment,Rent Payment,Housing,expense,950.0,USD,completed,1972.21,True,False,none,synthetic
+T00000163,U001,A001-CHK,2024-04-01,2024-04-01 19:32:00,Bank Service Fee,Bank Service Fee,Fees,expense,24.75,USD,completed,1947.46,False,False,none,synthetic
+T00000164,U001,A001-CHK,2024-04-01,2024-04-01 20:30:00,Bank Service Fee,Bank Service Fee,Fees,expense,16.1,USD,completed,1931.36,False,False,none,synthetic
+T00000167,U001,A001-CHK,2024-04-02,2024-04-02 17:10:00,Burger Place,Burger Place,Dining,expense,40.63,USD,completed,1890.73,False,False,none,synthetic
+T00000166,U001,A001-CHK,2024-04-02,2024-04-02 22:39:00,FreshMart,FreshMart,Groceries,expense,14.16,USD,completed,1876.57,False,False,none,synthetic
+T00000169,U001,A001-CHK,2024-04-03,2024-04-03 15:08:00,Green Basket,Green Basket,Groceries,expense,59.68,USD,completed,1816.89,False,False,none,synthetic
+T00000168,U001,A001-CHK,2024-04-03,2024-04-03 16:05:00,Game Store,Game Store,Entertainment,expense,103.36,USD,completed,1713.53,False,False,none,synthetic
+T00000170,U001,A001-CHK,2024-04-04,2024-04-04 08:06:00,Bookstore,Bookstore,Education,expense,17.34,USD,completed,1696.19,False,False,none,synthetic
+T00000171,U001,A001-CHK,2024-04-07,2024-04-07 15:41:00,Auto Service,Auto Service,Transportation,expense,66.55,USD,completed,1629.64,False,False,none,synthetic
+T00000172,U001,A001-CHK,2024-04-07,2024-04-07 22:39:00,Streaming Rentals,Streaming Rentals,Entertainment,expense,104.59,USD,completed,1525.05,False,False,none,synthetic
+T00000173,U001,A001-CHK,2024-04-08,2024-04-08 08:57:00,Water Services,Water Services,Utilities,expense,28.12,USD,completed,1496.93,True,False,none,synthetic
+T00000175,U001,A001-CHK,2024-04-08,2024-04-08 13:59:00,Rail Tickets,Rail Tickets,Travel,expense,325.58,USD,completed,1171.35,False,False,none,synthetic
+T00000176,U001,A001-CHK,2024-04-08,2024-04-08 15:00:00,Corner Grocery,Corner Grocery,Groceries,expense,99.0,USD,completed,1072.35,False,False,none,synthetic
+T00000174,U001,A001-CHK,2024-04-08,2024-04-08 18:12:00,Mobile Carrier,Mobile Carrier,Utilities,expense,50.98,USD,completed,1021.37,True,False,none,synthetic
+T00000177,U001,A001-CHK,2024-04-08,2024-04-08 18:35:00,Bank Service Fee,Bank Service Fee,Fees,expense,3.35,USD,completed,1018.02,False,False,none,synthetic
+T00000178,U001,A001-CHK,2024-04-10,2024-04-10 17:34:00,Bookstore,Bookstore,Education,expense,139.66,USD,completed,878.36,False,False,none,synthetic
+T00000179,U001,A001-CHK,2024-04-10,2024-04-10 18:37:00,FreshMart,FreshMart,Groceries,expense,104.07,USD,completed,774.29,False,False,none,synthetic
+T00000180,U001,A001-CHK,2024-04-11,2024-04-11 09:26:00,Streaming Rentals,Streaming Rentals,Entertainment,expense,30.25,USD,completed,744.04,False,False,none,synthetic
+T00000181,U001,A001-CHK,2024-04-11,2024-04-11 20:05:00,Local Restaurant,Local Restaurant,Dining,expense,18.63,USD,completed,725.41,False,False,none,synthetic
+T00000182,U001,A001-CHK,2024-04-12,2024-04-12 22:02:00,Bank Service Fee,Bank Service Fee,Fees,expense,16.95,USD,completed,708.46,False,False,none,synthetic
+T00000183,U001,A001-CHK,2024-04-13,2024-04-13 08:46:00,Rail Tickets,Rail Tickets,Travel,expense,140.73,USD,completed,567.73,False,False,none,synthetic
+T00000186,U001,A001-CHK,2024-04-14,2024-04-14 11:59:00,Auto Service,Auto Service,Transportation,expense,15.05,USD,completed,552.68,False,False,none,synthetic
+T00000185,U001,A001-CHK,2024-04-14,2024-04-14 12:08:00,FreshMart,FreshMart,Groceries,expense,41.8,USD,completed,510.88,False,False,none,synthetic
+T00000184,U001,A001-CHK,2024-04-14,2024-04-14 13:54:00,University Tuition,University Tuition,Education,expense,129.85,USD,completed,381.03,False,False,none,synthetic
+T00000187,U001,A001-CHK,2024-04-14,2024-04-14 20:10:00,Corner Grocery,Corner Grocery,Groceries,expense,45.18,USD,completed,335.85,False,False,none,synthetic
+T00000188,U001,A001-CHK,2024-04-15,2024-04-15 10:10:00,Employer Payroll,Employer Payroll,Income,income,2355.29,USD,completed,2691.14,True,False,none,synthetic
+T00000191,U001,A001-CHK,2024-04-15,2024-04-15 13:36:00,Rail Tickets,Rail Tickets,Travel,expense,72.17,USD,completed,2618.97,False,False,none,synthetic
+T00000189,U001,A001-CHK,2024-04-15,2024-04-15 14:38:00,Cafe North,Cafe North,Dining,expense,54.62,USD,completed,2564.35,False,False,none,synthetic
+T00000190,U001,A001-CHK,2024-04-15,2024-04-15 15:54:00,Auto Service,Auto Service,Transportation,expense,58.84,USD,completed,2505.51,False,False,none,synthetic
+T00000192,U001,A001-CHK,2024-04-15,2024-04-15 16:00:00,Merchant Refund,Merchant Refund,Refund,refund,65.98,USD,completed,2571.49,False,False,none,synthetic
+T00000193,U001,A001-CHK,2024-04-16,2024-04-16 08:43:00,Salon,Salon,Personal Care,expense,72.02,USD,completed,2499.47,False,False,none,synthetic
+T00000195,U001,A001-CHK,2024-04-17,2024-04-17 07:41:00,Market Square,Market Square,Groceries,expense,46.67,USD,completed,2452.8,False,False,none,synthetic
+T00000194,U001,A001-CHK,2024-04-17,2024-04-17 20:02:00,Green Basket,Green Basket,Groceries,expense,64.71,USD,completed,2388.09,False,False,none,synthetic
+T00000196,U001,A001-CHK,2024-04-19,2024-04-19 17:59:00,Bank Service Fee,Bank Service Fee,Fees,expense,29.04,USD,completed,2359.05,False,False,none,synthetic
+T00000198,U001,A001-CHK,2024-04-20,2024-04-20 20:02:00,Barber Shop,Barber Shop,Personal Care,expense,52.74,USD,completed,2306.31,False,False,none,synthetic
+T00000197,U001,A001-CHK,2024-04-20,2024-04-20 21:55:00,Fuel Station,Fuel Station,Transportation,expense,15.23,USD,completed,2291.08,False,False,none,synthetic
+T00000199,U001,A001-CHK,2024-04-21,2024-04-21 22:08:00,Local Restaurant,Local Restaurant,Dining,expense,71.21,USD,completed,2219.87,False,False,none,synthetic
+T00000201,U001,A001-CHK,2024-04-22,2024-04-22 15:58:00,Burger Place,Burger Place,Dining,expense,63.22,USD,completed,2156.65,False,False,none,synthetic

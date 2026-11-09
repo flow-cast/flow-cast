@@ -1,0 +1,14 @@
+# Reserve comes from user_profiles.minimum_reserve; fallback used only if missing.
+default_minimum_reserve: 1000.0
+status_thresholds:        # score >= value -> status (checked high to low)
+  CRITICAL: 75
+  HIGH: 50
+  MEDIUM: 25
+  LOW: 0
+critical_if_balance_negative: true
+scoring_weights:
+  shortfall: 0.40         # depth of deepest breach relative to reserve
+  duration: 0.25          # fraction of horizon spent below reserve
+  proximity: 0.20         # how close the minimum balance gets to the reserve
+  volatility: 0.15        # forecast cashflow volatility relative to reserve
+proximity_headroom_multiple: 1.0   # headroom >= this x reserve -> proximity risk 0

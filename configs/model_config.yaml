@@ -1,0 +1,18 @@
+selected_model: hist_gradient_boosting   # hist_gradient_boosting | ridge
+candidates:
+  hist_gradient_boosting:
+    max_iter: 200
+    learning_rate: 0.05
+    max_depth: 4
+    random_state: 42
+  ridge:
+    alpha: 1.0
+artifacts:
+  model_path: artifacts/models/forecasting_model.joblib
+  preprocessor_path: artifacts/preprocessors/feature_pipeline.joblib
+  metadata_path: artifacts/metadata/model_metadata.json
+  metrics_path: artifacts/metadata/forecast_metrics.json
+  training_config_path: artifacts/metadata/training_config.json
+evaluation:
+  metrics: [mae, rmse, directional_accuracy]
+  report_dir: reports/forecast_evaluation

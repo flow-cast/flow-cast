@@ -1,0 +1,47 @@
+{
+  "metrics": {
+    "baseline:naive": {
+      "mae": 211.3382611111111,
+      "rmse": 410.0897572715704,
+      "directional_accuracy": 0.7541979278313683,
+      "window_net_mae": 1127.427,
+      "n_rows": 3600
+    },
+    "baseline:moving_average": {
+      "mae": 186.81435166666665,
+      "rmse": 429.83136262009214,
+      "directional_accuracy": 0.9371204001429082,
+      "window_net_mae": 1397.5493166666668,
+      "n_rows": 3600
+    },
+    "baseline:day_of_week_mean": {
+      "mae": 212.82777692307693,
+      "rmse": 442.6268068505856,
+      "directional_accuracy": 0.7063236870310825,
+      "window_net_mae": 1577.975,
+      "n_rows": 3600
+    },
+    "hist_gradient_boosting": {
+      "mae": 122.51815278730895,
+      "rmse": 179.28749450656485,
+      "directional_accuracy": 0.9882100750267953,
+      "window_net_mae": 1341.2272425921462,
+      "n_rows": 3600
+    },
+    "ridge": {
+      "mae": 192.28651307671518,
+      "rmse": 373.5337755982388,
+      "directional_accuracy": 0.7949267595569847,
+      "window_net_mae": 1404.8969694872435,
+      "n_rows": 3600
+    }
+  },
+  "selected_model": "hist_gradient_boosting",
+  "best_baseline": "baseline:moving_average",
+  "selected_beats_best_baseline": true,
+  "split": {
+    "train_end": "2025-10-01",
+    "test_start": "2025-10-02",
+    "test_end": "2025-12-30"
+  }
+}

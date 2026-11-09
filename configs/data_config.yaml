@@ -1,0 +1,24 @@
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  features_dir: data/features
+  sample_dir: data/sample
+datasets:
+  transactions: flow_cast_transactions.csv
+  user_profiles: flow_cast_user_profiles.csv
+  schedule: flow_cast_income_bill_schedule.csv
+  daily_forecasting: flow_cast_daily_forecasting.csv
+columns:
+  user_id: user_id
+  transaction_date: transaction_date
+  daily_date: date
+  schedule_date: scheduled_date
+date_columns:
+  transactions: [transaction_date]
+  schedule: [scheduled_date]
+  daily_forecasting: [date]
+validation:
+  allowed_status: [completed]
+  allow_negative_amounts: false
+  checking_account_suffix: CHK

@@ -1,0 +1,13 @@
+forecast_horizon_days: 30
+# Rolling features are lagged by this many days so a feature for day t only
+# uses data from <= t - lag. Equal to the horizon, so the same feature code is
+# valid at training time and for every day of a 30-day inference window.
+feature_lag_days: 30
+rolling_windows: [30, 90]
+train_test:
+  test_days: 90            # last N calendar days of every user are the test set
+  min_train_days: 120
+target: variable_net_cashflow   # net cashflow minus scheduled net (no double counting)
+baseline:
+  selected: moving_average   # best baseline on the chronological test window (naive | moving_average | day_of_week_mean)
+  moving_average_window: 30

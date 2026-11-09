@@ -1,0 +1,28 @@
+# Maps raw transaction_type values to a flow class.
+# Transfers are never income or spending (dataset README note 5); refunds are
+# cash inflows but not income (note 6).
+transaction_classes:
+  income: [income]
+  expense: [expense]
+  transfer: [transfer_in, transfer_out]
+  refund: [refund]
+# Category -> high-level group, used for fixed-vs-discretionary reasoning.
+category_groups:
+  Housing: fixed
+  Utilities: fixed
+  Insurance: fixed
+  Subscriptions: fixed
+  Education: fixed
+  Groceries: essential
+  Healthcare: essential
+  Transportation: essential
+  Dining: discretionary
+  Entertainment: discretionary
+  Shopping: discretionary
+  Travel: discretionary
+  Personal Care: discretionary
+  Fees: other
+  Income: income
+  Refund: refund
+  Transfer: transfer
+default_group: other

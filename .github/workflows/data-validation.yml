@@ -1,0 +1,15 @@
+name: data-validation
+on:
+  push:
+    paths: ["data/raw/**", "src/flow_cast/data/**"]
+  pull_request:
+    paths: ["data/raw/**", "src/flow_cast/data/**"]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: python scripts/validate_data.py

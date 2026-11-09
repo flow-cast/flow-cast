@@ -1,0 +1,15 @@
+trend_windows:
+  weekly_days: 7
+  monthly_days: 30
+period_comparison:
+  min_change_pct_to_report: 10.0
+anomaly:
+  method: robust_zscore     # median/MAD per category
+  zscore_threshold: 6.0
+  min_category_transactions: 10
+recurring:
+  min_occurrences: 3
+  amount_tolerance_pct: 10.0
+  interval_days: {weekly: 7, monthly: 30}
+  interval_tolerance_days: 3
+top_n_categories: 5

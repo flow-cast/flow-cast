@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+.env
+# generated artifacts (keep folder markers)
+artifacts/models/*
+artifacts/preprocessors/*
+artifacts/metadata/*
+!artifacts/*/.gitkeep
+data/interim/*
+data/processed/*
+data/features/*
+!data/*/.gitkeep

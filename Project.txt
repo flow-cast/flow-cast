@@ -4,5 +4,6 @@ Machine Learning Project - Flow Cast (Ai Cash Flow Analyzer)
 Group Members - 
 1. Pushan Verma (verma310@purdue.edu)
 2. Dakshesh Gandhe (gandd01@purdue.edu)
+3. Mihika Ghosh (ghosm01@pfw.edu)
 
 

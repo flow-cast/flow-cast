@@ -1,0 +1,17 @@
+.PHONY: install validate preprocess train evaluate pipeline api lint
+install:
+	pip install -r requirements-dev.txt && pip install -e .
+validate:
+	python scripts/validate_data.py
+preprocess:
+	python scripts/preprocess_data.py
+train:
+	python scripts/train_forecasting_model.py
+evaluate:
+	python scripts/evaluate_model.py
+pipeline:
+	python scripts/run_pipeline.py --user-id U001
+api:
+	uvicorn flow_cast.api.main:app --reload
+lint:
+	ruff check src scripts
