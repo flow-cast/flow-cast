@@ -26,3 +26,39 @@ category_groups:
   Refund: refund
   Transfer: transfer
 default_group: other
+
+# ---- Final categorization -------------------------------------------------
+default_category: Other
+
+# Used only when a transaction has no category: first keyword found in the
+# merchant/description text decides the category.
+fallback_rules:
+  Groceries: [grocery, freshmart, market basket, green basket]
+  Dining: [restaurant, noodle, burger, cafe, pizza]
+  Transportation: [fuel, ridenow, transit, auto service, parking]
+  Utilities: [electric, internet, mobile, water, gas bill]
+  Subscriptions: [stream, subscription]
+  Healthcare: [pharmacy, clinic, dental]
+  Housing: [rent]
+  Insurance: [insurance]
+  Travel: [airline, hotel, rail]
+  Fees: [atm fee, service fee]
+
+# Values in the category column that count as "missing" (the preprocessing step
+# converts NaN to the text "nan").
+missing_category_values: ["", "nan", "none", "unknown"]
+
+# ---- Optional ML classifier (TF-IDF + Logistic Regression) -----------------
+ml_model:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 3
+  # Baseline settings
+  baseline: {C: 1.0, ngram_range: [1, 1]}
+  # Small tuning grid (only these parameters are searched)
+  tuning_grid:
+    classifier__C: [0.5, 1.0, 5.0]
+    tfidf__ngram_range: [[1, 1], [1, 2]]
+  artifact_path: artifacts/models/categorization_model.joblib
+  metrics_path: artifacts/metadata/categorization_metrics.json
+  figures_dir: reports/figures/stage_1_categorization

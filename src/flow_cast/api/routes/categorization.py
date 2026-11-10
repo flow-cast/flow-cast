@@ -10,5 +10,10 @@ router = APIRouter(prefix="/categorization", tags=["stage 1: categorization"])
 def get_categorization(user_id: str) -> CategorizationResponse:
     res = get_context(user_id).categorized
     return CategorizationResponse(
-        user_id=user_id, summary=res.summary, categories=res.category_spending.to_dict("records")
+        user_id=user_id,
+        period=res.period,
+        summary=res.summary,
+        top_category=res.top_category,
+        categories=res.category_spending.to_dict("records"),
+        model_metrics=res.model_metrics,
     )
