@@ -6,7 +6,11 @@ from flow_cast.data.loader import load_all
 from flow_cast.pipeline.stage_pipeline import StagePipeline
 from flow_cast.pipeline.workflow_context import WorkflowContext
 from flow_cast.preprocessing.pipeline import preprocess_datasets
-from flow_cast.stages.stage_3_forecasting.historical_cashflow import build_historical_cashflow, current_balances
+from flow_cast.stages.stage_2_insights.schemas import InsightsResult
+from flow_cast.stages.stage_3_forecasting.historical_cashflow import (
+    build_historical_cashflow,
+    current_balances,
+)
 
 
 class InferencePipeline:
@@ -36,3 +40,13 @@ class InferencePipeline:
             minimum_reserve=profile["minimum_reserve"],
         )
         return self.stages.run(ctx, self.daily, self.data["schedule"], self.data["user_profiles"])
+
+    def run_insights(self, user_id: str, days: int | None = None) -> InsightsResult:
+        """Stages 1-2 only, for a dashboard period of the last `days` days.
+
+        Stage 1 is called exactly as before; Stage 2 still sees the full history.
+        """
+        profile = self.profile(user_id)
+        categorized = self.stages.stage1.run(self.data["transactions"], user_id, days=days)
+        return self.stages.stage2.run(categorized, history=self.data["transactions"],
+                                      minimum_reserve=profile["minimum_reserve"])

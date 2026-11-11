@@ -1,15 +1,45 @@
+# Stage 2 (Insights) settings. Thresholds were tuned with scripts/evaluate_insights.py
+# against the synthetic ground-truth flags (is_recurring / is_anomaly), which are used
+# for evaluation only — never as detector inputs.
 trend_windows:
   weekly_days: 7
   monthly_days: 30
+  rolling_days: [7, 14, 30]
+
 period_comparison:
+  # Kept for backward compatibility; the materiality rules below are what decide reporting.
   min_change_pct_to_report: 10.0
+  # A month-over-month category change is reported only if it is large in BOTH % and $,
+  # and larger than the user's normal month-to-month swing for that category.
+  min_change_pct: 25.0
+  min_change_dollars: 100.0
+  swing_multiplier: 1.5        # |change| must exceed 1.5x the median past |change|
+  max_category_changes: 3      # cap per user in the ranked list
+  comparison_windows: [30, 60, 90]
+
 anomaly:
-  method: robust_zscore     # median/MAD per category
-  zscore_threshold: 6.0
+  method: robust_zscore        # median/MAD per category, recurring bills excluded
+  zscore_threshold: 3.5        # was 6.0 (recall ~0.61); 3.5 gives precision 1.00 / recall ~0.76
   min_category_transactions: 10
+  max_reported: 3              # anomaly cards per user in the ranked list
+
 recurring:
   min_occurrences: 3
-  amount_tolerance_pct: 10.0
-  interval_days: {weekly: 7, monthly: 30}
-  interval_tolerance_days: 3
+  interval_days: {weekly: 7, biweekly: 14, monthly: 30}
+  interval_tolerance_days: 3   # median gap must be within +/- 3 days of a cadence
+  max_gap_std_days: 3.0        # gaps must be regular (bills land on a fixed day)
+  # Variable bills (electric, water, mobile, insurance) swing a lot, so the amount
+  # check is loose: coefficient of variation (std / mean) up to 0.5.
+  max_amount_cv: 0.5
+  amount_tolerance_pct: 10.0   # legacy key, no longer used by the detector
+
+ranking:
+  top_n: 5                     # headline insights shown; the rest go under "See more"
+
+wording:
+  seed: null                   # null -> seed with today's date, so text changes daily
+  llm_rephrase: false          # optional; needs the `anthropic` package and credentials
+  llm_model: claude-haiku-5-5
+
+disclaimer: "Based on synthetic data for demonstration."
 top_n_categories: 5

@@ -1,0 +1,268 @@
+{
+  "detectors": {
+    "recurring": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": [
+        [
+          39592,
+          0
+        ],
+        [
+          0,
+          7680
+        ]
+      ],
+      "positives": 7680,
+      "rows": 47272
+    },
+    "anomaly": {
+      "accuracy": 0.9986,
+      "precision": 1.0,
+      "recall": 0.7633,
+      "f1": 0.8657,
+      "confusion_matrix": [
+        [
+          46989,
+          0
+        ],
+        [
+          67,
+          216
+        ]
+      ],
+      "positives": 283,
+      "rows": 47272
+    },
+    "anomaly_per_category": {
+      "Dining": {
+        "accuracy": 0.9987,
+        "precision": 1.0,
+        "recall": 0.8148,
+        "f1": 0.898,
+        "confusion_matrix": [
+          [
+            3898,
+            0
+          ],
+          [
+            5,
+            22
+          ]
+        ],
+        "positives": 27,
+        "rows": 3925
+      },
+      "Education": {
+        "accuracy": 0.9972,
+        "precision": 1.0,
+        "recall": 0.6333,
+        "f1": 0.7755,
+        "confusion_matrix": [
+          [
+            3905,
+            0
+          ],
+          [
+            11,
+            19
+          ]
+        ],
+        "positives": 30,
+        "rows": 3935
+      },
+      "Entertainment": {
+        "accuracy": 0.998,
+        "precision": 1.0,
+        "recall": 0.7419,
+        "f1": 0.8519,
+        "confusion_matrix": [
+          [
+            3947,
+            0
+          ],
+          [
+            8,
+            23
+          ]
+        ],
+        "positives": 31,
+        "rows": 3978
+      },
+      "Groceries": {
+        "accuracy": 0.998,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571,
+        "confusion_matrix": [
+          [
+            3943,
+            0
+          ],
+          [
+            8,
+            24
+          ]
+        ],
+        "positives": 32,
+        "rows": 3975
+      },
+      "Healthcare": {
+        "accuracy": 0.9985,
+        "precision": 1.0,
+        "recall": 0.7857,
+        "f1": 0.88,
+        "confusion_matrix": [
+          [
+            3976,
+            0
+          ],
+          [
+            6,
+            22
+          ]
+        ],
+        "positives": 28,
+        "rows": 4004
+      },
+      "Personal Care": {
+        "accuracy": 0.9985,
+        "precision": 1.0,
+        "recall": 0.8421,
+        "f1": 0.9143,
+        "confusion_matrix": [
+          [
+            3924,
+            0
+          ],
+          [
+            6,
+            32
+          ]
+        ],
+        "positives": 38,
+        "rows": 3962
+      },
+      "Shopping": {
+        "accuracy": 0.9982,
+        "precision": 1.0,
+        "recall": 0.7812,
+        "f1": 0.8772,
+        "confusion_matrix": [
+          [
+            3857,
+            0
+          ],
+          [
+            7,
+            25
+          ]
+        ],
+        "positives": 32,
+        "rows": 3889
+      },
+      "Transportation": {
+        "accuracy": 0.997,
+        "precision": 1.0,
+        "recall": 0.6471,
+        "f1": 0.7857,
+        "confusion_matrix": [
+          [
+            3952,
+            0
+          ],
+          [
+            12,
+            22
+          ]
+        ],
+        "positives": 34,
+        "rows": 3986
+      },
+      "Travel": {
+        "accuracy": 0.999,
+        "precision": 1.0,
+        "recall": 0.871,
+        "f1": 0.931,
+        "confusion_matrix": [
+          [
+            3960,
+            0
+          ],
+          [
+            4,
+            27
+          ]
+        ],
+        "positives": 31,
+        "rows": 3991
+      }
+    },
+    "anomaly_threshold_sweep": {
+      "3.0": {
+        "accuracy": 0.9988,
+        "precision": 1.0,
+        "recall": 0.7986,
+        "f1": 0.888,
+        "positives": 283,
+        "rows": 47272
+      },
+      "3.5": {
+        "accuracy": 0.9986,
+        "precision": 1.0,
+        "recall": 0.7633,
+        "f1": 0.8657,
+        "positives": 283,
+        "rows": 47272
+      },
+      "4.0": {
+        "accuracy": 0.9984,
+        "precision": 1.0,
+        "recall": 0.7385,
+        "f1": 0.8496,
+        "positives": 283,
+        "rows": 47272
+      },
+      "5.0": {
+        "accuracy": 0.9981,
+        "precision": 1.0,
+        "recall": 0.682,
+        "f1": 0.8109,
+        "positives": 283,
+        "rows": 47272
+      },
+      "6.0": {
+        "accuracy": 0.9977,
+        "precision": 1.0,
+        "recall": 0.6113,
+        "f1": 0.7588,
+        "positives": 283,
+        "rows": 47272
+      }
+    },
+    "anomaly_threshold": 3.5
+  },
+  "reserve_source_agreement": {
+    "user_days": 29191,
+    "matching": 28114,
+    "mismatched": 1077,
+    "mismatches_explained_by_transfers": 1077
+  },
+  "validation": {
+    "users": 40,
+    "min_cards": 7,
+    "max_cards": 11,
+    "cards_by_type": {
+      "reserve_pressure": 40,
+      "income_vs_spending": 40,
+      "anomaly": 112,
+      "top_category": 40,
+      "category_change": 98,
+      "recurring_payment": 40,
+      "spending_trend": 15
+    },
+    "problems": []
+  }
+}

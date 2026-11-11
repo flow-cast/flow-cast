@@ -19,7 +19,10 @@ class StagePipeline:
         self, ctx: WorkflowContext, daily: pd.DataFrame, schedule: pd.DataFrame, profiles: pd.DataFrame,
     ) -> WorkflowContext:
         ctx.categorized = self.stage1.run(ctx.transactions, ctx.user_id)
-        ctx.insights = self.stage2.run(ctx.categorized)
+        # Stage 2 gets the full transaction history so detection is not limited to the
+        # displayed period, plus the reserve for the reserve-pressure insight.
+        ctx.insights = self.stage2.run(ctx.categorized, history=ctx.transactions,
+                                       minimum_reserve=ctx.minimum_reserve)
         ctx.forecast = self.stage3.run(ctx.user_id, daily, schedule, profiles, ctx.current_balance)
         ctx.risk = self.stage4.run(ctx.forecast, ctx.minimum_reserve)
         return ctx
