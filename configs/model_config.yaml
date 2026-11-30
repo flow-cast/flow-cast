@@ -1,18 +1,56 @@
-selected_model: hist_gradient_boosting   # hist_gradient_boosting | ridge
-candidates:
-  hist_gradient_boosting:
-    max_iter: 200
-    learning_rate: 0.05
-    max_depth: 4
-    random_state: 42
-  ridge:
-    alpha: 1.0
-artifacts:
-  model_path: artifacts/models/forecasting_model.joblib
-  preprocessor_path: artifacts/preprocessors/feature_pipeline.joblib
-  metadata_path: artifacts/metadata/model_metadata.json
-  metrics_path: artifacts/metadata/forecast_metrics.json
-  training_config_path: artifacts/metadata/training_config.json
+# Stage 3 forecasting: single source of truth for forecast, feature, model and evaluation settings.
+forecast:
+  horizon_days: 30          # maximum (and default) forecast horizon
+  feature_lag_days: 30      # every lag/rolling feature for day t uses data <= t - 30
+  test_days: 90             # last N days of every user = test window
+  validation_days: 90       # last N days of the *training* window, used for feature/model selection
+  min_train_days: 120       # users with less labelled training history are excluded from the split
+  min_history_days: 120     # minimum history needed to serve a forecast (30-day lag + 90-day window)
+  target: variable_net_cashflow
+
+features:
+  lags: [30, 31, 35, 60, 61]     # 31 and 61 follow the monthly cycle
+  rolling_windows: [7, 14, 30, 90]
+  stats_window: 30               # window for min / max / median / sign frequency / inflow / outflow
+  weekday_window_weeks: 13
+  day_of_month_window_months: 6
+  # Removed after review on the validation window (see the Stage 3 notebook, section 10):
+  excluded:
+    - is_weekend       # fully determined by day_of_week
+    - scheduled_net    # = scheduled_inflow - scheduled_outflow
+    - week_of_year     # duplicates month; under two yearly cycles of data
+    - days_to_month_end  # 0.996 correlated with day_of_month
+
+baseline:
+  moving_average_window: 30
+  # Used by the internal pipeline (overview / risk) only when no model is trained.
+  # The /forecast API never falls back: it returns an error instead.
+  fallback: day_of_month_mean    # naive | moving_average | weekday_mean | day_of_month_mean
+
+model:
+  selected: hist_gradient_boosting
+  candidates:
+    hist_gradient_boosting:
+      loss: squared_error        # predicts the mean, so summed daily forecasts (balance) are not biased
+      max_iter: 200
+      learning_rate: 0.05
+      max_depth: 4
+      min_samples_leaf: 20
+      random_state: 42
+    ridge:
+      alpha: 1.0
+
 evaluation:
-  metrics: [mae, rmse, directional_accuracy]
+  primary_metrics: [mae, rmse]
+  secondary_metrics: [r2, median_ae, mean_error, window_net_mae]
+  # Headline score, fixed before evaluation. It is NOT an accuracy:
+  #   relative_score = max(0, 100 * (1 - MAE_approach / MAE_reference))
+  # reference = "schedule_only": predict variable cashflow = 0 (the schedule alone).
+  relative_score_reference: schedule_only
   report_dir: reports/forecast_evaluation
+
+artifacts:
+  model_path: artifacts/models/forecast_model.joblib
+  metrics_path: artifacts/metadata/forecast_metrics.json
+  feature_schema_path: artifacts/metadata/feature_schema.json
+  metadata_path: artifacts/metadata/training_metadata.json

@@ -1,7 +1,7 @@
 """End-to-end inference: validate -> preprocess -> Stage 1 -> 2 -> 3 -> 4."""
 import pandas as pd
 
-from flow_cast.common.exceptions import UserNotFoundError
+from flow_cast.common.exceptions import UserDataNotFoundError, UserNotFoundError
 from flow_cast.data.loader import load_all
 from flow_cast.pipeline.stage_pipeline import StagePipeline
 from flow_cast.pipeline.workflow_context import WorkflowContext
@@ -11,6 +11,7 @@ from flow_cast.stages.stage_3_forecasting.historical_cashflow import (
     build_historical_cashflow,
     current_balances,
 )
+from flow_cast.stages.stage_3_forecasting.schemas import ForecastResult
 
 
 class InferencePipeline:
@@ -31,12 +32,28 @@ class InferencePipeline:
             raise UserNotFoundError(f"Unknown user '{user_id}'")
         return row.iloc[0].to_dict()
 
+    def current_balance(self, user_id: str) -> float:
+        """Latest real checking balance (the starting point of the projection)."""
+        balance = self.balances.get(user_id)
+        if balance is None or pd.isna(balance):
+            raise UserDataNotFoundError(f"No current checking balance for user '{user_id}'")
+        return float(balance)
+
+    def run_forecast(self, user_id: str, forecast_days: int | None = None) -> ForecastResult:
+        """Stage 3 only, strict: raises instead of falling back to a baseline."""
+        self.profile(user_id)   # 404 for unknown users
+        self.stages.stage3.require_model()
+        return self.stages.stage3.run(
+            user_id, self.daily, self.data["schedule"], self.data["user_profiles"],
+            self.current_balance(user_id), horizon=forecast_days, require_model=True,
+        )
+
     def run(self, user_id: str) -> WorkflowContext:
         profile = self.profile(user_id)
         ctx = WorkflowContext(
             user_id=user_id,
             transactions=self.data["transactions"],
-            current_balance=float(self.balances[user_id]),
+            current_balance=self.current_balance(user_id),
             minimum_reserve=profile["minimum_reserve"],
         )
         return self.stages.run(ctx, self.daily, self.data["schedule"], self.data["user_profiles"])

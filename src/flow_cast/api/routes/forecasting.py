@@ -1,16 +1,56 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 
-from flow_cast.api.dependencies import get_context
-from flow_cast.api.schemas.forecasting import ForecastResponse
+from flow_cast.api.dependencies import get_pipeline
+from flow_cast.api.schemas.common import ErrorResponse
+from flow_cast.api.schemas.forecasting import (
+    ForecastMetricsResponse,
+    ForecastModelInfo,
+    ForecastRequest,
+    ForecastResponse,
+)
+from flow_cast.common.exceptions import ModelNotFoundError
+from flow_cast.common.paths import load_config, project_path
+from flow_cast.common.utils import load_json
 
-router = APIRouter(prefix="/forecast", tags=["stage 3: forecast"])
+ERRORS = {code: {"model": ErrorResponse} for code in (400, 404, 422, 500)}
+
+router = APIRouter(prefix="/forecast", tags=["stage 3: forecast"], responses=ERRORS)
+
+
+def _forecast(user_id: str, forecast_days: int) -> ForecastResponse:
+    pipeline = get_pipeline()
+    result = pipeline.run_forecast(user_id, forecast_days)
+    service = pipeline.stages.stage3
+    daily = result.daily.assign(date=result.daily["date"].dt.strftime("%Y-%m-%d"))
+    return ForecastResponse(
+        user_id=user_id,
+        forecast_horizon_days=len(daily),
+        current_balance=round(result.current_balance, 2),
+        model=ForecastModelInfo(
+            name=result.model_used,
+            target=service.metadata["target"],
+            trained_at=service.metadata["trained_at"],
+            data_through=service.metadata["data_through"],
+        ),
+        summary=result.summary,
+        daily_forecast=daily.to_dict("records"),
+    )
+
+
+@router.post("", response_model=ForecastResponse)
+def create_forecast(request: ForecastRequest) -> ForecastResponse:
+    return _forecast(request.user_id, request.forecast_days)
+
+
+# Declared before /{user_id} so "metrics" is not read as a user id.
+@router.get("/metrics", response_model=ForecastMetricsResponse)
+def get_metrics() -> ForecastMetricsResponse:
+    path = project_path(load_config("model_config")["artifacts"]["metrics_path"])
+    if not path.exists():
+        raise ModelNotFoundError("No forecast metrics; run scripts/train_forecasting_model.py")
+    return ForecastMetricsResponse(**load_json(path))
 
 
 @router.get("/{user_id}", response_model=ForecastResponse)
-def get_forecast(user_id: str) -> ForecastResponse:
-    fc = get_context(user_id).forecast
-    daily = fc.daily.assign(date=fc.daily["date"].dt.strftime("%Y-%m-%d"))
-    return ForecastResponse(
-        user_id=user_id, model_used=fc.model_used, summary=fc.summary,
-        daily=daily[["date", "inflow", "outflow", "net_cashflow", "projected_balance"]].to_dict("records"),
-    )
+def get_forecast(user_id: str, forecast_days: int = Query(30, ge=1, le=30)) -> ForecastResponse:
+    return _forecast(user_id, forecast_days)

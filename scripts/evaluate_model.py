@@ -3,6 +3,7 @@ import sys
 
 from flow_cast.common.paths import load_config, project_path
 from flow_cast.common.utils import load_json
+from flow_cast.stages.stage_3_forecasting.evaluation import comparison_table
 
 
 def main() -> int:
@@ -11,9 +12,13 @@ def main() -> int:
         print("No metrics found; run scripts/train_forecasting_model.py first.")
         return 1
     report = load_json(path)
-    print(f"{'model':32s} {'MAE':>9s} {'RMSE':>9s} {'dir.acc':>8s}")
-    for name, m in sorted(report["metrics"].items(), key=lambda kv: kv[1]["mae"]):
-        print(f"{name:32s} {m['mae']:9.2f} {m['rmse']:9.2f} {m['directional_accuracy']:8.3f}")
+    columns = ["mae", "rmse", "r2", "relative_score", "improvement_vs_best_baseline_pct",
+               "window_net_mae"]
+    print(comparison_table(report["metrics"])[columns].astype(float).round(2).to_string())
+    print(f"\nselected: {report['selected_model']} | best baseline: {report['best_baseline']} "
+          f"| beats it: {report['selected_beats_best_baseline']} "
+          f"(MAE {report['improvement_mae_pct']:+.1f}%)")
+    print(f"relative_score = {report['relative_score_definition']}")
     print(f"split: {report['split']}")
     return 0
 

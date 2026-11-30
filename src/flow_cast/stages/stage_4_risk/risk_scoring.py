@@ -19,7 +19,7 @@ def compute_risk_score(projected: pd.DataFrame, reserve: float, breach: dict, co
     duration = _clip01(breach["breach_days"] / horizon)
     headroom = max(minimum - reserve, 0.0)
     proximity = _clip01(1.0 - headroom / (cfg["proximity_headroom_multiple"] * scale))
-    volatility = _clip01(float(projected["net_cashflow"].std(ddof=0)) / scale)
+    volatility = _clip01(float(projected["forecasted_net_cashflow"].std(ddof=0)) / scale)
     score = 100.0 * (w["shortfall"] * shortfall + w["duration"] * duration
                      + w["proximity"] * proximity + w["volatility"] * volatility)
     if cfg["critical_if_balance_negative"] and minimum < 0:
