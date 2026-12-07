@@ -20,7 +20,7 @@ Interactive docs at `/docs` when the server runs (`make api`).
 ```json
 {
   "user_id": "U002", "forecast_horizon_days": 30, "current_balance": 28654.55,
-  "model": {"name": "HistGradientBoostingRegressor", "target": "variable_net_cashflow",
+  "model": {"name": "RandomForestRegressor", "target": "variable_net_cashflow",
             "trained_at": "<ISO time>", "data_through": "2025-12-30"},
   "summary": {"horizon_days", "current_balance", "total_inflow", "total_outflow", "expected_outflow",
               "net_cashflow", "minimum_projected_balance", "minimum_balance_date", "ending_projected_balance"},

@@ -43,14 +43,15 @@ No 85% target is claimed, and nothing is adjusted to reach one.
 Chronological, last 90 days per user for test. Each test row uses data at least 30 days older than itself;
 parameters are fitted before the test window. Features and model settings were compared on the last 90 days of
 training. One pooled model for all users (`user_id` is not an input). After scoring, the model is refitted on all
-labelled history. `HistGradientBoostingRegressor` handles non-linear interactions; Ridge is the linear benchmark.
-Squared-error loss is deliberate: absolute-error loss gave lower daily MAE on validation but a bias of about
-−44 USD per day, which distorts the summed balance.
+labelled history. `RandomForestRegressor` handles non-linear interactions; Ridge is the linear benchmark. XGBoost and histogram
+gradient boosting performed almost identically (`scripts/compare_extra_models.py`).
+The squared-error criterion is deliberate: the absolute-error criterion gave lower daily MAE on validation but a bias of about
+−46 USD per day, which distorts the summed balance.
 
 ## Results (test 2025-10-02 → 2025-12-30, 40 users, 3,600 rows)
 | Approach | MAE | RMSE | R² | Relative score | MAE change vs best baseline |
 |---|---:|---:|---:|---:|---:|
-| HistGradientBoosting | 122.8 | 180.3 | 0.82 | 38.5 | **6.6% better** |
+| Random Forest | 123.2 | 180.5 | 0.82 | 38.3 | **6.3% better** |
 | day-of-month mean (extra) | 131.5 | 192.9 | 0.80 | 34.2 | best baseline |
 | Ridge | 132.4 | 191.7 | 0.80 | 33.8 | 0.7% worse |
 | moving average | 186.8 | 429.8 | −0.01 | 6.5 | 42.1% worse |
@@ -58,14 +59,14 @@ Squared-error loss is deliberate: absolute-error loss gave lower daily MAE on va
 | naive 30-day lag | 211.3 | 410.1 | 0.08 | 0 | 60.8% worse |
 | weekday mean | 212.8 | 442.6 | −0.07 | 0 | 61.9% worse |
 
-Against the best *required* baseline (moving average) the MAE improvement is 34.2%.
+Against the best *required* baseline (moving average) the MAE improvement is 34.0%.
 
 Read these with the following:
 - **The schedule is missing half of payroll.** It lists pay on the 15th; the transactions also pay on the 28th.
-  That pay is therefore "variable", and it explains most of the 34% gain. Excluding day 28, MAE is 120.6
+  That pay is therefore "variable", and it explains most of the 34% gain. Excluding day 28, MAE is 121.0
   (model), 124.7 (moving average) and 129.2 (day-of-month mean).
-- Median absolute error is worse for the model (106.9) than for the moving average (81.3).
-- Mean absolute error of a 30-day cumulative total: model 816 USD, day-of-month 880, moving average 1,064.
+- Median absolute error is worse for the model (107.7) than for the moving average (81.3).
+- Mean absolute error of a 30-day cumulative total: model 819 USD, day-of-month 880, moving average 1,064.
   Over 90 days, the naive and moving-average baselines have lower cumulative error than the model.
 
 Every training run rewrites `artifacts/metadata/forecast_metrics.json`, `feature_schema.json`,

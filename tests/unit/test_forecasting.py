@@ -160,7 +160,7 @@ def service(data):
     frame = prepare_training_frame(data)
     svc = ForecastService(load_model=False)
     svc.model = build_model(config=cfg).fit(frame[feature_columns()], frame[TARGET])
-    svc.metadata = {"model_name": "HistGradientBoostingRegressor", "target": TARGET,
+    svc.metadata = {"model_name": "RandomForestRegressor", "target": TARGET,
                     "trained_at": "2026-01-01T00:00:00+00:00", "data_through": "2025-12-30"}
     return svc
 

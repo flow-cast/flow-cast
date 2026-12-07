@@ -2,7 +2,7 @@
 
 One pooled model is trained across all users. Per-user level and volatility reach the
 model through lagged per-user statistics; user_id itself is not an input. About 600
-labelled days per user is too little to fit 40 separate boosted models.
+labelled days per user is too little to fit 40 separate forests.
 
 Test protocol: every test row is predicted from features that stop 30 days before
 that row (a rolling >= 30-day-ahead forecast). Model parameters are fitted on rows

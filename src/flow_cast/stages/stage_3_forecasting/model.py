@@ -1,5 +1,5 @@
 """Model factory: a scikit-learn Pipeline (imputer [+ scaler] + regressor)."""
-from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import Pipeline
@@ -8,7 +8,7 @@ from sklearn.preprocessing import StandardScaler
 from flow_cast.common.paths import load_config
 
 MODEL_CLASSES = {
-    "hist_gradient_boosting": HistGradientBoostingRegressor,
+    "random_forest": RandomForestRegressor,
     "ridge": Ridge,
 }
 
