@@ -19,6 +19,8 @@ ACTIVE_WITHIN_DAYS = 45
 def project_schedule(schedule: pd.DataFrame, through_date) -> pd.DataFrame:
     """Extend each active monthly item past its last scheduled date up to `through_date`."""
     through = pd.Timestamp(through_date)
+    if schedule.empty:
+        return schedule
     user_end = schedule.groupby("user_id")["scheduled_date"].max()
     extra = []
     for (user, kind, desc), g in schedule.groupby(["user_id", "schedule_type", "description"]):
@@ -43,6 +45,11 @@ def project_schedule(schedule: pd.DataFrame, through_date) -> pd.DataFrame:
 def build_scheduled_daily(schedule: pd.DataFrame, through_date) -> pd.DataFrame:
     """Daily scheduled_inflow / scheduled_outflow per user (only dates that have an event)."""
     full = project_schedule(schedule, through_date)
+    if full.empty:   # e.g. an uploaded file with no recurring income or rent
+        return pd.DataFrame({"user_id": pd.Series(dtype=object),
+                             "date": pd.Series(dtype="datetime64[ns]"),
+                             "scheduled_inflow": pd.Series(dtype=float),
+                             "scheduled_outflow": pd.Series(dtype=float)})
     pivot = full.pivot_table(
         index=["user_id", "scheduled_date"], columns="schedule_type",
         values="expected_amount", aggfunc="sum", fill_value=0.0,

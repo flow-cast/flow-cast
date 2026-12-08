@@ -240,6 +240,8 @@ The supplied `risk_flag` and `risk_level` are rule-derived labels. They can be u
 8. **Reproducibility:** Keep calculations and preprocessing in testable modules.
 9. **Honest reporting:** Clearly disclose that the supplied data are synthetic.
 10. **Upload validation:** Check columns, dates, numeric amounts, missing values and category availability.
+    Implemented as `POST /api/v1/upload/forecast` (forecast + holdout backtest for a new user's CSV);
+    CSV format and limits: [`docs/upload_format.md`](docs/upload_format.md).
 
 ## Suggested project structure
 

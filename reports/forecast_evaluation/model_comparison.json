@@ -50,7 +50,7 @@
       "r2": 0.7975527227954796,
       "median_ae": 96.49916666666664,
       "mean_error": -7.021038888888891,
-      "window_net_mae": 1625.3525833333335,
+      "window_net_mae": 1625.3525833333338,
       "n_rows": 3600,
       "relative_score": 34.20807860316744,
       "improvement_vs_best_baseline_pct": 0.0

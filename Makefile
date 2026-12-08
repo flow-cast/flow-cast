@@ -1,4 +1,4 @@
-.PHONY: install validate preprocess train evaluate evaluate-risk pipeline api lint
+.PHONY: install validate preprocess train evaluate evaluate-risk pipeline api lint forecast-csv
 install:
 	pip install -r requirements-dev.txt && pip install -e .
 validate:
@@ -17,3 +17,6 @@ api:
 	uvicorn flow_cast.api.main:app --reload
 lint:
 	ruff check src scripts
+
+forecast-csv:   # make forecast-csv CSV=path/to/transactions.csv
+	python scripts/forecast_from_csv.py $(or $(CSV),data/sample/new_user_bank_export.csv)

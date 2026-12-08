@@ -22,3 +22,39 @@ validation:
   allowed_status: [completed]
   allow_negative_amounts: false
   checking_account_suffix: CHK
+
+# ---- Uploaded CSVs (POST /api/v1/upload/forecast, scripts/forecast_from_csv.py) --------
+# Format guide: docs/upload_format.md
+upload:
+  max_file_mb: 10
+  default_user_id: NEW_USER
+  default_account_id: UPLOAD-CHK
+  max_bad_row_share: 0.2         # more unreadable dates/amounts than this -> reject the file
+  # Header aliases (compared after lowercasing and turning spaces/dashes into underscores).
+  column_aliases:
+    transaction_date: [date, posted_date, posting_date, transaction_date, trans_date, booking_date, value_date]
+    amount: [amount, transaction_amount, amt, value]
+    description: [description, details, memo, narrative, transaction_description, name]
+    merchant: [merchant, payee, merchant_name, counterparty]
+    transaction_type: [transaction_type, type, txn_type, direction]
+    balance_after_transaction: [balance_after_transaction, balance, running_balance, closing_balance]
+    category: [category, transaction_category]
+    debit: [debit, withdrawal, withdrawals, money_out, paid_out]
+    credit: [credit, deposit, deposits, money_in, paid_in]
+  # Accepted transaction_type values -> the types used in training.
+  type_aliases:
+    expense: [expense, debit, withdrawal, payment, purchase, pos, card, fee, dr]
+    income: [income, credit, deposit, salary, payroll, cr]
+    refund: [refund, return, reversal]
+    transfer_in: [transfer_in, transfer_credit]
+    transfer_out: [transfer_out, transfer_debit]
+  completed_status: [completed, posted, cleared, settled, booked]
+  # Recurring-schedule detection (income and housing only, like the training schedule).
+  schedule:
+    min_months: 3               # an item must appear in at least this many months
+    min_month_coverage: 0.6     # ...and in this share of the months it spans
+    max_day_std: 3.0            # day-of-month spread (days) for monthly items
+    max_cycle_gap_std: 1.5      # weekly/biweekly items: spread of the gaps between payments (days)
+    max_amount_cv: 0.25
+    active_within_days: 45      # last occurrence must be this close to the end of the data
+    housing_keywords: [rent, mortgage, lease, landlord, property management]

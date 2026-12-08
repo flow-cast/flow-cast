@@ -18,7 +18,19 @@ class InferencePipeline:
     """Loads and cleans the datasets once, then serves any number of users."""
 
     def __init__(self, datasets: dict[str, pd.DataFrame] | None = None, stage_pipeline: StagePipeline | None = None):
-        self.data = preprocess_datasets(datasets if datasets is not None else load_all())
+        self._setup(preprocess_datasets(datasets if datasets is not None else load_all()),
+                    stage_pipeline)
+
+    @classmethod
+    def from_cleaned(cls, data: dict[str, pd.DataFrame],
+                     stage_pipeline: StagePipeline | None = None) -> "InferencePipeline":
+        """Serve already-cleaned datasets (e.g. an uploaded file); reuse a loaded StagePipeline."""
+        pipeline = cls.__new__(cls)
+        pipeline._setup(data, stage_pipeline)
+        return pipeline
+
+    def _setup(self, data: dict[str, pd.DataFrame], stage_pipeline: StagePipeline | None) -> None:
+        self.data = data
         self.daily = build_historical_cashflow(self.data["transactions"])
         self.balances = current_balances(self.data["transactions"])
         self.stages = stage_pipeline or StagePipeline()
@@ -48,7 +60,7 @@ class InferencePipeline:
             self.current_balance(user_id), horizon=forecast_days, require_model=True,
         )
 
-    def run(self, user_id: str) -> WorkflowContext:
+    def run(self, user_id: str, horizon: int | None = None) -> WorkflowContext:
         profile = self.profile(user_id)
         ctx = WorkflowContext(
             user_id=user_id,
@@ -56,7 +68,8 @@ class InferencePipeline:
             current_balance=self.current_balance(user_id),
             minimum_reserve=profile["minimum_reserve"],
         )
-        return self.stages.run(ctx, self.daily, self.data["schedule"], self.data["user_profiles"])
+        return self.stages.run(ctx, self.daily, self.data["schedule"], self.data["user_profiles"],
+                               horizon=horizon)
 
     def run_insights(self, user_id: str, days: int | None = None) -> InsightsResult:
         """Stages 1-2 only, for a dashboard period of the last `days` days.
