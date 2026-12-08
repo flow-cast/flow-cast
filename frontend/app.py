@@ -10,13 +10,14 @@ import sys
 from html import escape
 from pathlib import Path
 
-import charts
-import pandas as pd
-import streamlit as st
-import view_model as vm
-
-# Hosts such as Streamlit Community Cloud do not install the package, so add src/ here.
+# Hosts such as Streamlit Community Cloud do not install the package, so add src/ here,
+# before anything that imports flow_cast.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+import charts  # noqa: E402
+import pandas as pd  # noqa: E402
+import streamlit as st  # noqa: E402
+import view_model as vm  # noqa: E402
 
 from flow_cast.common.exceptions import FlowCastError  # noqa: E402
 from flow_cast.common.paths import load_config, project_path  # noqa: E402
