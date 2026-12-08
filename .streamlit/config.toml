@@ -1,0 +1,26 @@
+[theme]
+base = "light"
+primaryColor = "#0b5d63"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f5f5"
+textColor = "#14161a"
+linkColor = "#0b5d63"
+linkUnderline = false
+borderColor = "#dcdfe2"
+baseRadius = "6px"
+showWidgetBorder = true
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Libre Caslon Text':https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&display=swap"
+headingFontWeights = [400, 400, 600, 600, 600, 600]
+headingFontSizes = ["42px", "26px", "16px"]
+baseFontSize = 15
+
+[theme.sidebar]
+backgroundColor = "#eef2f2"
+secondaryBackgroundColor = "#ffffff"
+
+[server]
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false

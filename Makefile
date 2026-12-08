@@ -1,4 +1,4 @@
-.PHONY: install validate preprocess train evaluate evaluate-risk pipeline api lint forecast-csv
+.PHONY: install validate preprocess train evaluate evaluate-risk pipeline api lint forecast-csv app
 install:
 	pip install -r requirements-dev.txt && pip install -e .
 validate:
@@ -20,3 +20,6 @@ lint:
 
 forecast-csv:   # make forecast-csv CSV=path/to/transactions.csv
 	python scripts/forecast_from_csv.py $(or $(CSV),data/sample/new_user_bank_export.csv)
+
+app:
+	streamlit run frontend/app.py
