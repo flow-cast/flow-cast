@@ -10,7 +10,7 @@
 | `POST /forecast` | body `{"user_id", "forecast_days": 1-30 (default 30)}` → forecast (below) |
 | `GET /forecast/{user_id}[?forecast_days=N]` | same forecast |
 | `GET /forecast/metrics` | metrics of the last training run (development / monitoring; restrict in production if needed) |
-| `GET /risk/{user_id}` | status, score, reserve breach details, explanation, recommendations |
+| `GET /risk/{user_id}` | status, score, reserve breach details, explanation, recommendations, score components, breach periods, recovery, negative-balance override, scheduled bill, warnings (see `docs/stage_4_risk.md`) |
 | `GET /overview/{user_id}` | dashboard bundle of the above |
 
 Errors: `{"error": "<ExceptionName>", "detail": "..."}` — 404 unknown user, 422 invalid data, 500 other.
@@ -37,3 +37,19 @@ Forecast errors: **400** malformed request or horizon outside 1–30 · **404** 
 failure. The forecast endpoints never substitute a baseline. `/overview` and `/risk` fall back to a baseline when no
 model is available, and report it as `model_used: "baseline:..."` in the pipeline.
 Restart the server after retraining; the model is loaded once.
+
+## Risk response
+```json
+{
+  "user_id", "status", "score", "required_reserve", "minimum_projected_balance", "minimum_balance_date",
+  "reserve_breached", "breach_days", "first_breach_date", "max_shortfall", "explanation", "recommendations",
+  "forecast_horizon_days", "score_status", "negative_balance", "first_negative_date",
+  "negative_balance_override_applied", "recovery_expected", "recovery_date",
+  "breach_periods": [{"start_date", "end_date", "days", "lowest_balance", "max_shortfall", "recovery_date"}],
+  "components": {"shortfall|duration|proximity|volatility": {"value", "weight", "contribution"}},
+  "upcoming_obligation": {"date", "amount", "description"} | null,
+  "reserve_source": "profile" | "config_default", "warnings": []
+}
+```
+The first twelve fields are the original contract. `score` = sum of `components[*].contribution`; `status` can be
+higher than `score_status` only through the negative-balance override. Invalid forecast or reserve data → **422**.

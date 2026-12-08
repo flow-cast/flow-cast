@@ -1,4 +1,9 @@
+# Stage 4 risk status: single source of truth for scoring weights, thresholds and rules.
+# Validated on load by flow_cast.stages.stage_4_risk.config.load_risk_config.
+
 # Reserve comes from user_profiles.minimum_reserve; fallback used only if missing.
+# The fallback is reported as a warning in every assessment that uses it.
+# Set to null to make a missing reserve an error instead.
 default_minimum_reserve: 1000.0
 status_thresholds:        # score >= value -> status (checked high to low)
   CRITICAL: 75
@@ -6,9 +11,19 @@ status_thresholds:        # score >= value -> status (checked high to low)
   MEDIUM: 25
   LOW: 0
 critical_if_balance_negative: true
-scoring_weights:
+scoring_weights:          # non-negative, must sum to 1 so the score stays within 0-100
   shortfall: 0.40         # depth of deepest breach relative to reserve
   duration: 0.25          # fraction of horizon spent below reserve
   proximity: 0.20         # how close the minimum balance gets to the reserve
   volatility: 0.15        # forecast cashflow volatility relative to reserve
 proximity_headroom_multiple: 1.0   # headroom >= this x reserve -> proximity risk 0
+
+# sigma in sigma / reserve:
+#   projected_balance - std of the daily projected balance path (Stage 4 specification)
+#   net_cashflow      - std of the daily forecasted net cashflow (behaviour before v0.2)
+volatility_basis: projected_balance
+# Reserve-relative terms divide by max(reserve, this), so a zero reserve never divides by zero.
+reserve_normalization_floor: 1.0
+# The published score is rounded to this many decimals; the status is read from that score,
+# so the status always agrees with the number shown to the user.
+score_decimals: 1

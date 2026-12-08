@@ -1,0 +1,205 @@
+{
+  "forecast_model": "in-memory fit (RandomForestRegressor; no saved artifact found)",
+  "users": 40,
+  "status_distribution": {
+    "LOW": 7,
+    "MEDIUM": 0,
+    "HIGH": 1,
+    "CRITICAL": 32
+  },
+  "score_status_distribution": {
+    "LOW": 7,
+    "MEDIUM": 0,
+    "HIGH": 1,
+    "CRITICAL": 32
+  },
+  "negative_balance_users": 32,
+  "override_applied_users": 0,
+  "users_with_breach": 33,
+  "users_breached_from_day_1": 30,
+  "users_recovering": 3,
+  "users_with_multiple_breach_periods": 1,
+  "score": {
+    "count": 40.0,
+    "mean": 80.0,
+    "std": 31.65,
+    "min": 8.1,
+    "25%": 90.5,
+    "50%": 92.2,
+    "75%": 97.65,
+    "max": 100.0
+  },
+  "component_means": {
+    "shortfall": 0.812,
+    "duration": 0.7917,
+    "proximity": 0.825,
+    "volatility": 0.7485
+  },
+  "checks": {
+    "scores_within_0_100": true,
+    "negative_balance_always_at_least_critical": true,
+    "breach_count_matches_periods": true,
+    "deeper_shortfall_increases_score": true,
+    "longer_shortfall_increases_score": true,
+    "closer_minimum_increases_score": true,
+    "higher_volatility_increases_score": true
+  },
+  "volatility_basis_comparison": {
+    "projected_balance_status": {
+      "LOW": 7,
+      "MEDIUM": 0,
+      "HIGH": 1,
+      "CRITICAL": 32
+    },
+    "net_cashflow_status": {
+      "LOW": 7,
+      "MEDIUM": 0,
+      "HIGH": 1,
+      "CRITICAL": 32
+    },
+    "users_with_different_status": 0
+  },
+  "weight_sensitivity": {
+    "user_id": "U028",
+    "shortfall": [
+      {
+        "weight": 0.0,
+        "score": 86.6,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.2,
+        "score": 89.3,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.4,
+        "score": 92.0,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.6,
+        "score": 94.7,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.8,
+        "score": 97.3,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 1.0,
+        "score": 100.0,
+        "status": "CRITICAL"
+      }
+    ],
+    "duration": [
+      {
+        "weight": 0.0,
+        "score": 92.6,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.2,
+        "score": 92.1,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.4,
+        "score": 91.6,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.6,
+        "score": 91.1,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.8,
+        "score": 90.5,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 1.0,
+        "score": 90.0,
+        "status": "CRITICAL"
+      }
+    ],
+    "proximity": [
+      {
+        "weight": 0.0,
+        "score": 90.0,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.2,
+        "score": 92.0,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.4,
+        "score": 94.0,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.6,
+        "score": 96.0,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.8,
+        "score": 98.0,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 1.0,
+        "score": 100.0,
+        "status": "CRITICAL"
+      }
+    ],
+    "volatility": [
+      {
+        "weight": 0.0,
+        "score": 97.1,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.2,
+        "score": 90.3,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.4,
+        "score": 83.5,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.6,
+        "score": 76.8,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 0.8,
+        "score": 70.0,
+        "status": "CRITICAL"
+      },
+      {
+        "weight": 1.0,
+        "score": 63.2,
+        "status": "CRITICAL"
+      }
+    ]
+  },
+  "historical_backtest": {
+    "windows": 960,
+    "status_distribution": {
+      "LOW": 216,
+      "MEDIUM": 32,
+      "HIGH": 26,
+      "CRITICAL": 686
+    },
+    "windows_with_breach_pct": 76.4,
+    "windows_with_negative_pct": 70.5,
+    "breached_windows_that_recover_pct": 11.3
+  }
+}

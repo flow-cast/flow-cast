@@ -1,4 +1,4 @@
-.PHONY: install validate preprocess train evaluate pipeline api lint
+.PHONY: install validate preprocess train evaluate evaluate-risk pipeline api lint
 install:
 	pip install -r requirements-dev.txt && pip install -e .
 validate:
@@ -9,6 +9,8 @@ train:
 	python scripts/train_forecasting_model.py
 evaluate:
 	python scripts/evaluate_model.py
+evaluate-risk:
+	python scripts/evaluate_risk.py
 pipeline:
 	python scripts/run_pipeline.py --user-id U001
 api:

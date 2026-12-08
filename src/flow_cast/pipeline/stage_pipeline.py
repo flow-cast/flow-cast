@@ -24,5 +24,7 @@ class StagePipeline:
         ctx.insights = self.stage2.run(ctx.categorized, history=ctx.transactions,
                                        minimum_reserve=ctx.minimum_reserve)
         ctx.forecast = self.stage3.run(ctx.user_id, daily, schedule, profiles, ctx.current_balance)
-        ctx.risk = self.stage4.run(ctx.forecast, ctx.minimum_reserve)
+        # The schedule only lets Stage 4 name the real bill behind a projected shortfall.
+        ctx.risk = self.stage4.run(ctx.forecast, ctx.minimum_reserve, schedule=schedule,
+                                   user_id=ctx.user_id)
         return ctx
