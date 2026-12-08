@@ -14,15 +14,15 @@ from pathlib import Path
 # before anything that imports flow_cast.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-import charts  # noqa: E402
-import pandas as pd  # noqa: E402
-import streamlit as st  # noqa: E402
-import view_model as vm  # noqa: E402
+import charts
+import pandas as pd
+import streamlit as st
+import view_model as vm
 
-from flow_cast.common.exceptions import FlowCastError  # noqa: E402
-from flow_cast.common.paths import load_config, project_path  # noqa: E402
-from flow_cast.pipeline.inference_pipeline import InferencePipeline  # noqa: E402
-from flow_cast.pipeline.upload_pipeline import UploadOptions, run_upload  # noqa: E402
+from flow_cast.common.exceptions import FlowCastError
+from flow_cast.common.paths import load_config, project_path
+from flow_cast.pipeline.inference_pipeline import InferencePipeline
+from flow_cast.pipeline.upload_pipeline import UploadOptions, run_upload
 
 SAMPLE, UPLOAD = "Sample users", "Upload CSV"
 EXAMPLE_CSV = "data/sample/new_user_bank_export.csv"
