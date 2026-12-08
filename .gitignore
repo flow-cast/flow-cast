@@ -12,6 +12,10 @@ artifacts/models/*
 artifacts/preprocessors/*
 artifacts/metadata/*
 !artifacts/*/.gitkeep
+# the deployed app needs the trained forecasting model
+!artifacts/models/forecast_model.joblib
+!artifacts/metadata/feature_schema.json
+!artifacts/metadata/training_metadata.json
 data/interim/*
 data/processed/*
 data/features/*

@@ -1,0 +1,104 @@
+{
+  "model_name": "RandomForestRegressor",
+  "model_key": "random_forest",
+  "target": "variable_net_cashflow",
+  "trained_at": "2026-12-07T20:10:37.673874+00:00",
+  "sklearn_version": "1.9.1",
+  "hyperparameters": {
+    "criterion": "squared_error",
+    "n_estimators": 300,
+    "max_depth": 6,
+    "min_samples_leaf": 20,
+    "max_features": 0.5,
+    "random_state": 42,
+    "n_jobs": 1
+  },
+  "training_scope": "pooled across users; refitted on all labelled history",
+  "refit_rows": 24440,
+  "data_through": "2025-12-30",
+  "evaluation_split": {
+    "train_start": "2024-04-29",
+    "train_end": "2025-10-01",
+    "test_start": "2025-10-02",
+    "test_end": "2025-12-30",
+    "train_rows": 20840,
+    "test_rows": 3600,
+    "users": 40
+  },
+  "config": {
+    "forecast": {
+      "horizon_days": 30,
+      "feature_lag_days": 30,
+      "test_days": 90,
+      "validation_days": 90,
+      "min_train_days": 120,
+      "min_history_days": 120,
+      "target": "variable_net_cashflow"
+    },
+    "features": {
+      "lags": [
+        30,
+        31,
+        35,
+        60,
+        61
+      ],
+      "rolling_windows": [
+        7,
+        14,
+        30,
+        90
+      ],
+      "stats_window": 30,
+      "weekday_window_weeks": 13,
+      "day_of_month_window_months": 6,
+      "excluded": [
+        "is_weekend",
+        "scheduled_net",
+        "week_of_year",
+        "days_to_month_end"
+      ]
+    },
+    "baseline": {
+      "moving_average_window": 30,
+      "fallback": "day_of_month_mean"
+    },
+    "model": {
+      "selected": "random_forest",
+      "candidates": {
+        "random_forest": {
+          "criterion": "squared_error",
+          "n_estimators": 300,
+          "max_depth": 6,
+          "min_samples_leaf": 20,
+          "max_features": 0.5,
+          "random_state": 42,
+          "n_jobs": 1
+        },
+        "ridge": {
+          "alpha": 1.0
+        }
+      }
+    },
+    "evaluation": {
+      "primary_metrics": [
+        "mae",
+        "rmse"
+      ],
+      "secondary_metrics": [
+        "r2",
+        "median_ae",
+        "mean_error",
+        "window_net_mae"
+      ],
+      "relative_score_reference": "schedule_only",
+      "report_dir": "reports/forecast_evaluation"
+    },
+    "artifacts": {
+      "model_path": "artifacts/models/forecast_model.joblib",
+      "metrics_path": "artifacts/metadata/forecast_metrics.json",
+      "feature_schema_path": "artifacts/metadata/feature_schema.json",
+      "metadata_path": "artifacts/metadata/training_metadata.json"
+    }
+  }
+}
